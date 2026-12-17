@@ -78,17 +78,13 @@ RUN curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg \
     > /etc/apt/sources.list.d/google-cloud-sdk.list \
     && apt-get update && apt-get install -y google-cloud-cli && rm -rf /var/lib/apt/lists/*
 
-# commitlint + Bitwarden CLI. npm as root keeps the owner IDs stored in each tarball, and
+# Bitwarden CLI. npm as root keeps the owner IDs stored in each tarball, and
 # @bitwarden/cli bundles files owned by UIDs above 1.5 billion. Rootless Docker cannot map
 # those (only 65536 subordinate IDs) and fails to unpack the layer, so reset ownership in
-# this same layer. The two commitlint packages are released together, so share one pin.
-# renovate: datasource=npm depName=@commitlint/cli
-ARG COMMITLINT_VERSION=21.2.4
+# this same layer. No commitlint here: each repo's commit-msg hook installs its own.
 # renovate: datasource=npm depName=@bitwarden/cli
 ARG BITWARDEN_CLI_VERSION=2026.11.0
-RUN npm install -g "@commitlint/cli@${COMMITLINT_VERSION}" \
-    "@commitlint/config-conventional@${COMMITLINT_VERSION}" \
-    "@bitwarden/cli@${BITWARDEN_CLI_VERSION}" \
+RUN npm install -g "@bitwarden/cli@${BITWARDEN_CLI_VERSION}" \
     && chown -R root:root /usr/local/lib/node_modules
 
 USER ${USERNAME}
