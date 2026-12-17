@@ -62,8 +62,19 @@ jobs:
           [ -f .yamllint ] && CONFIG=".yamllint"
           yamllint -c "$CONFIG" .
 
+      # The release binary, not the rhysd/actionlint action: that is a Docker action whose
+      # image is built from Docker Hub on every run, and fails when Docker Hub rate-limits.
       - name: actionlint
-        uses: rhysd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca # v1.7.12
+        env:
+          # renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v(?<version>.+)$
+          ACTIONLINT_VERSION: 1.7.12
+          # One ::error annotation per finding, as the action gave.
+          FORMAT: '{{range $e := .}}::error file={{$e.Filepath}},line={{$e.Line}},col={{$e.Column}}::{{$e.Message}}\n{{end}}'
+        run: |
+          url=https://github.com/rhysd/actionlint/releases/download/v$ACTIONLINT_VERSION
+          curl -fsSL "$url/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" | tar -xz -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" --version
+          "$RUNNER_TEMP/actionlint" -format "$FORMAT"
 
       - name: shellcheck
         if: inputs.shellcheck
