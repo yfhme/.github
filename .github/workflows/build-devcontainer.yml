@@ -7,9 +7,10 @@ on:
     paths:
       - devcontainer/**
   # apt packages (Ubuntu updates, gh, gcloud) are not pinned and only refresh when their
-  # layers rebuild, so once a month rebuild everything without cache.
+  # layers rebuild, so once a month rebuild everything without cache. Mid-month, away
+  # from Renovate's run on the 1st, whose merges already trigger a build.
   schedule:
-    - cron: "0 10 1 * *"
+    - cron: "0 10 15 * *"
   workflow_dispatch:
 
 env:
