@@ -78,7 +78,7 @@ def is_text(path: Path) -> bool:
 
 
 def is_reference(token: str) -> bool:
-    if "://" in token or token.startswith(("/", "~", "@", "-", "yfhyou/")):
+    if "://" in token or token.startswith(("/", "~", "@", "-", "yfhyou/", "yfhme/")):
         return False
     if DOMAIN_RE.match(token) or SKIP_CHARS & set(token) or "..." in token:
         return False

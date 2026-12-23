@@ -15,7 +15,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ghcr.io/yfhyou/homelab-base
+  IMAGE_NAME: ghcr.io/yfhme/homelab-base
 
 jobs:
   build:
