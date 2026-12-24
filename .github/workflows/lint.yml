@@ -47,10 +47,17 @@ jobs:
           path: .shared
           sparse-checkout: linters/
 
+      # The release binary, not gitleaks/gitleaks-action: why in homelab docs/decisions.md,
+      # Linting. Scans the whole history, which the checkout fetches in full.
       - name: gitleaks
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # renovate: datasource=github-releases depName=gitleaks/gitleaks extractVersion=^v(?<version>.+)$
+          GITLEAKS_VERSION: 8.30.1
+        run: |
+          url=https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS_VERSION
+          curl -fsSL "$url/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" version
+          "$RUNNER_TEMP/gitleaks" git --no-banner --redact --verbose .
 
       - name: yamllint
         env:
