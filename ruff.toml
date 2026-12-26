@@ -1,0 +1,7 @@
+# Same rules as home-server's [tool.ruff], so Python across the repos is held to
+# one standard. The shared lint workflow's ruff step reads this file.
+line-length = 100
+
+[lint]
+# E: pycodestyle errors, F: pyflakes, I: isort
+select = ["E", "F", "I"]

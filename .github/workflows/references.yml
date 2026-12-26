@@ -1,9 +1,10 @@
 ---
-# Weekly estate-wide reference check: linters/check-references.py, against every repo at
-# once, so a file moved in one repo is caught where another repo points at it. It reports
-# by failing, which emails the owner; nothing gates on it. The rule and its reasoning are
-# in homelab's CLAUDE.md, under Cross-Repo Standards.
-name: References
+# Weekly estate-wide checks, against every repo at once. linters/check-references.py
+# catches a file moved in one repo where another repo points at it, and
+# linters/check-standards.py catches a repo that has drifted from the shared lint setup.
+# They report by failing, which emails the owner; nothing gates on them. The rules and
+# their reasoning are in homelab's CLAUDE.md, under Cross-Repo Standards.
+name: Estate checks
 
 on:
   schedule:
@@ -11,9 +12,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [linters/check-references.py, .github/workflows/references.yml]
+    paths: [linters/check-*.py, .github/workflows/references.yml]
   pull_request:
-    paths: [linters/check-references.py, .github/workflows/references.yml]
+    paths: [linters/check-*.py, .github/workflows/references.yml]
 
 jobs:
   references:
@@ -74,5 +75,14 @@ jobs:
         working-directory: estate
         run: >-
           python3 github/linters/check-references.py .
+          homelab debian-router image-builder-AP3000 home-server
+          homeassistant-config openwebui-homelab github
+
+      # Runs even when the reference check fails, so one email reports both.
+      - name: Check standards
+        if: ${{ !cancelled() }}
+        working-directory: estate
+        run: >-
+          python3 github/linters/check-standards.py .
           homelab debian-router image-builder-AP3000 home-server
           homeassistant-config openwebui-homelab github

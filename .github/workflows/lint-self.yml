@@ -17,3 +17,5 @@ jobs:
       pull-requests: read
     with:
       hadolint: true
+      ruff: true
+      pyright: true
