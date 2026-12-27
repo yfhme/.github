@@ -24,7 +24,7 @@ repos:
         files: (?i)Dockerfile
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.7
     hooks:
       - id: ruff-check
 
@@ -45,7 +45,7 @@ repos:
         language: node
         stages: [commit-msg]
         additional_dependencies:
-          - "@commitlint/config-conventional@21.2.4"
+          - "@commitlint/config-conventional@21.3.0"
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
