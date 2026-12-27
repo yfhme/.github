@@ -28,6 +28,23 @@ RUN groupmod --new-name ${USERNAME} "$(getent group ${USER_GID} | cut -d: -f1)" 
     && echo "${USERNAME} ALL=(root) NOPASSWD:ALL" > /etc/sudoers.d/${USERNAME} \
     && chmod 0440 /etc/sudoers.d/${USERNAME}
 
+# gh and gcloud are unpinned, so no Renovate PR changes these steps. Keep them above
+# the pinned tools: when a layer changes, every layer below it is rebuilt and re-downloaded.
+
+# gh CLI
+RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+    | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg \
+    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+    > /etc/apt/sources.list.d/github-cli.list \
+    && apt-get update && apt-get install -y gh && rm -rf /var/lib/apt/lists/*
+
+# gcloud CLI
+RUN curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg \
+    | gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg \
+    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" \
+    > /etc/apt/sources.list.d/google-cloud-sdk.list \
+    && apt-get update && apt-get install -y google-cloud-cli && rm -rf /var/lib/apt/lists/*
+
 # python3-pip and npm pull in Debian's python3-packaging (via python3-wheel and gyp),
 # which pip cannot uninstall (no RECORD file). When a dependency needs a newer one (virtualenv 21.14.11, via pre-commit, needs
 # >=26.3), install it alongside in /usr/local, which shadows /usr/lib on sys.path, so the
@@ -63,20 +80,6 @@ RUN curl -fsSL "https://github.com/hadolint/hadolint/releases/download/${HADOLIN
 ARG D2_VERSION=v0.11.0
 RUN curl -fsSL "https://github.com/terrastruct/d2/releases/download/${D2_VERSION}/d2-${D2_VERSION}-linux-amd64.tar.gz" \
     | tar -xz -C /usr/local/bin --strip-components=2 "d2-${D2_VERSION}/bin/d2"
-
-# gh CLI
-RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
-    | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg \
-    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
-    > /etc/apt/sources.list.d/github-cli.list \
-    && apt-get update && apt-get install -y gh && rm -rf /var/lib/apt/lists/*
-
-# gcloud CLI
-RUN curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg \
-    | gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg \
-    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" \
-    > /etc/apt/sources.list.d/google-cloud-sdk.list \
-    && apt-get update && apt-get install -y google-cloud-cli && rm -rf /var/lib/apt/lists/*
 
 # Bitwarden CLI. npm as root keeps the owner IDs stored in each tarball, and
 # @bitwarden/cli bundles files owned by UIDs above 1.5 billion. Rootless Docker cannot map
