@@ -87,7 +87,7 @@ jobs:
         if: inputs.shellcheck
         env:
           # renovate: datasource=github-releases depName=koalaman/shellcheck
-          SHELLCHECK_VERSION: v0.11.0
+          SHELLCHECK_VERSION: v0.12.0
         run: |
           url=https://github.com/koalaman/shellcheck/releases/download/$SHELLCHECK_VERSION
           curl -fsSL "$url/shellcheck-$SHELLCHECK_VERSION.linux.x86_64.tar.gz" | tar -xz -C "$RUNNER_TEMP"
@@ -138,7 +138,7 @@ jobs:
 
       - name: ansible-lint
         if: inputs.ansible-lint
-        uses: ansible/ansible-lint@b74fb6f73d234bf92672372cb1c10768e4018d16 # v26.11.0
+        uses: ansible/ansible-lint@b5609548ec49df35aabb89b6cb71de8f398cd195 # v26.11.1
         with:
           requirements_file: ${{ steps.galaxy.outputs.requirements }}
 
@@ -146,7 +146,7 @@ jobs:
         if: inputs.ruff
         env:
           # renovate: datasource=pypi depName=ruff
-          RUFF_VERSION: 0.17.6
+          RUFF_VERSION: 0.17.7
         run: |
           pip install --quiet "ruff==$RUFF_VERSION"
           ruff check --output-format=github .

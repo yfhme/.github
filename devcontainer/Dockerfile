@@ -49,18 +49,18 @@ RUN curl -fsSL "https://github.com/rhysd/actionlint/releases/download/v${ACTIONL
     | tar -xz -C /usr/local/bin actionlint
 
 # renovate: datasource=github-releases depName=koalaman/shellcheck
-ARG SHELLCHECK_VERSION=v0.11.0
+ARG SHELLCHECK_VERSION=v0.12.0
 RUN curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/${SHELLCHECK_VERSION}/shellcheck-${SHELLCHECK_VERSION}.linux.x86_64.tar.gz" \
     | tar -xz -C /usr/local/bin --strip-components=1 "shellcheck-${SHELLCHECK_VERSION}/shellcheck"
 
 # renovate: datasource=github-releases depName=hadolint/hadolint
-ARG HADOLINT_VERSION=v2.15.1
+ARG HADOLINT_VERSION=v2.16.1
 RUN curl -fsSL "https://github.com/hadolint/hadolint/releases/download/${HADOLINT_VERSION}/hadolint-linux-x86_64" \
     -o /usr/local/bin/hadolint && chmod +x /usr/local/bin/hadolint
 
 # D2, for homelab's network diagram.
 # renovate: datasource=github-releases depName=terrastruct/d2
-ARG D2_VERSION=v0.9.0
+ARG D2_VERSION=v0.11.0
 RUN curl -fsSL "https://github.com/terrastruct/d2/releases/download/${D2_VERSION}/d2-${D2_VERSION}-linux-amd64.tar.gz" \
     | tar -xz -C /usr/local/bin --strip-components=2 "d2-${D2_VERSION}/bin/d2"
 
@@ -83,7 +83,7 @@ RUN curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg \
 # those (only 65536 subordinate IDs) and fails to unpack the layer, so reset ownership in
 # this same layer. No commitlint here: each repo's commit-msg hook installs its own.
 # renovate: datasource=npm depName=@bitwarden/cli
-ARG BITWARDEN_CLI_VERSION=2026.11.0
+ARG BITWARDEN_CLI_VERSION=2026.11.2
 RUN npm install -g "@bitwarden/cli@${BITWARDEN_CLI_VERSION}" \
     && chown -R root:root /usr/local/lib/node_modules
 
