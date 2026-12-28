@@ -1,16 +1,13 @@
-## What
+<!-- What changed and why, in a few sentences. Add "Closes #n" if there is an issue. -->
 
-<!-- One-line summary of the change. -->
+### Checked here
 
-## Why
+<!-- What was run, and its result. Say what was not checked. -->
 
-<!-- Context: what problem does this solve, or what prompted the change? -->
+### Check on the host
 
-## Testing
+<!-- Exact commands or steps only a real host or app can confirm, with what to expect, or "none". -->
 
-<!-- How was this verified? (ran playbook, tested on device, checked CI, etc.) -->
+### Affects other issues
 
-## Checklist
-
-- [ ] Lint passes locally (`pre-commit run --all-files`)
-- [ ] Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/)
+<!-- Open issues this makes wrong, as yfhme/<repo>#<n> with the change each needs. Delete if none. -->
