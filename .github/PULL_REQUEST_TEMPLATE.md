@@ -4,10 +4,15 @@
 
 <!-- What was run, and its result. Say what was not checked. -->
 
-### Check on the host
+### Before merging: optional checks
 
-<!-- Exact commands or steps only a real host or app can confirm, with what to expect, or "none". -->
+<!-- Exact commands, run from this branch, that change nothing, with what to expect. Or "none". -->
 
-### Affects other issues
+### After merging: your steps
 
-<!-- Open issues this makes wrong, as yfhme/<repo>#<n> with the change each needs. Delete if none. -->
+<!-- What puts the change into effect and confirms it, in order: deploys, restarts. Or "none". -->
+
+### After merging: follow-ups
+
+<!-- Open issues and files in other repos this makes wrong, as yfhme/<repo>#<n> or a path, with
+the change each needs. Delete if none. -->
