@@ -5,4 +5,4 @@ ansible-lint==26.11.1
 pre-commit==4.7.0
 proxmoxer==2.3.0
 requests==2.34.2
-google-auth==2.63.5
+google-auth==2.63.7
