@@ -71,7 +71,7 @@ RUN curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/${SHELL
     | tar -xz -C /usr/local/bin --strip-components=1 "shellcheck-${SHELLCHECK_VERSION}/shellcheck"
 
 # renovate: datasource=github-releases depName=hadolint/hadolint
-ARG HADOLINT_VERSION=v2.16.1
+ARG HADOLINT_VERSION=v2.17.0
 RUN curl -fsSL "https://github.com/hadolint/hadolint/releases/download/${HADOLINT_VERSION}/hadolint-linux-x86_64" \
     -o /usr/local/bin/hadolint && chmod +x /usr/local/bin/hadolint
 

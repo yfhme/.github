@@ -146,7 +146,7 @@ jobs:
         if: inputs.ruff
         env:
           # renovate: datasource=pypi depName=ruff
-          RUFF_VERSION: 0.17.7
+          RUFF_VERSION: 0.17.8
         run: |
           pip install --quiet "ruff==$RUFF_VERSION"
           ruff check --output-format=github .
